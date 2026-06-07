@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get in touch — Collaboration, consulting opportunities, and meaningful conversations.">
+    <title>Contact</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='75' font-size='75' font-weight='bold' fill='%236366f1'&gt;D&lt;/text&gt;&lt;/svg&gt;">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ff8c42',
+                        'primary-dark': '#ff6b00',
+                        accent: '#ffa500'
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        button,
+        a {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        button:hover,
+        a:hover {
+            cursor: pointer;
+        }
+
+        button:active {
+            transform: scale(0.98);
+            transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-950 text-gray-900 dark:text-white">
+    <!-- Header with Logo -->
+    <div class="fixed top-6 right-6 z-50">
+        <a href="#" class="inline-block hover:scale-110 transition-transform">
+            <img src="denodez.png" alt="Denodez Logo" class="h-12 w-auto shadow-lg rounded-lg">
+        </a>
+    </div>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 bg-white dark:bg-gray-950 relative">
+        <div class="max-w-4xl mx-auto px-6 fade-in" style="opacity: 1; transform: translateY(0px);">
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 text-center">Let's Connect</h2>
+            <div class="w-20 h-1 bg-primary mx-auto rounded-full mb-6"></div>
+            <p class="text-lg text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto text-center">
+                Open to collaborations, consulting opportunities, and meaningful conversations about technology and
+                education
+            </p>
+
+            <!-- Hiring Form -->
+            <div class="mb-16 bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl p-8 border border-primary/20">
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2 text-center">Interested in Hiring?</h3>
+                <p class="text-gray-600 dark:text-gray-400 mb-8 text-center">Send me a brief message and we can discuss
+                    opportunities</p>
+
+                <form id="hiring-form" class="space-y-4">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Full
+                                Name</label>
+                            <input type="text" id="form-name" name="name" placeholder="Your name" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition" required="">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Email
+                                Address</label>
+                            <input type="email" id="form-email" name="email" placeholder="your@email.com" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition" required="">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Subject</label>
+                        <input type="text" id="form-subject" name="subject" placeholder="What is this about?" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition" required="">
+                    </div>
+
+                    <div style="display: none;">
+                        <label class="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Recipients
+                            Address</label>
+                        <input type="text" id="form-recipients-address" name="recipients_address" placeholder="Recipient's address" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition" required="" value="denzelbabajide@gmail.com" disabled="">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Message</label>
+                        <textarea id="form-message" name="message" placeholder="Tell me about the opportunity..." rows="5" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition resize-none" required=""></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full px-6 py-3 bg-gradient-to-r from-primary to-accent text-white font-semibold rounded-lg hover:shadow-lg transition-all active:scale-95">
+                        <i class="fas fa-paper-plane mr-2"></i>Send Message
+                    </button>
+
+                    <p id="form-status" class="text-sm text-gray-600 dark:text-gray-400 text-center"></p>
+                </form>
+            </div>
+
+            <div class="flex justify-center gap-6 text-center flex-wrap">
+                <a href="https://github.com/DenzelDCB" target="_blank" class="w-14 h-14 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-primary hover:text-white dark:hover:bg-accent transition-all hover:scale-110">
+                    <i class="fab fa-github text-2xl"></i>
+                </a>
+                <a href="https://www.youtube.com/@Denzelbabs" target="_blank" class="w-14 h-14 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-primary hover:text-white dark:hover:bg-accent transition-all hover:scale-110">
+                    <i class="fab fa-youtube text-2xl"></i>
+                </a>
+                <a href="https://www.linkedin.com/company/grow-with-denzel" target="_blank" class="w-14 h-14 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-primary hover:text-white dark:hover:bg-accent transition-all hover:scale-110">
+                    <i class="fab fa-linkedin text-2xl"></i>
+                </a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=denzelbabajide@gmail.com" target="_blank" class="w-14 h-14 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-primary hover:text-white dark:hover:bg-accent transition-all hover:scale-110">
+                    <i class="fas fa-envelope text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Initialize EmailJS
+        emailjs.init({
+            publicKey: 'vVa9MOyM46KEsc3nx',
+            limitRate: {
+                id: 'email_limit',
+                throttle: 50,
+            },
+        });
+
+        // Hiring Form Handler
+        const hiringForm = document.getElementById('hiring-form');
+        if (hiringForm) {
+            hiringForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const statusMsg = document.getElementById('form-status');
+                const submitBtn = hiringForm.querySelector('button[type="submit"]');
+
+                // Disable button during submission
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.7';
+                statusMsg.textContent = '⏳ Sending...';
+                statusMsg.style.color = '#6366f1';
+
+                try {
+                    await emailjs.sendForm('service_tskxvgk', 'template_hiring', hiringForm);
+
+                    statusMsg.textContent = '✅ Message sent successfully! I will get back to you soon.';
+                    statusMsg.style.color = '#10b981';
+
+                    // Clear form
+                    hiringForm.reset();
+
+                    // Reset button after success
+                    setTimeout(() => {
+                        statusMsg.textContent = '';
+                    }, 5000);
+                } catch (error) {
+                    console.error('Email send error:', error);
+                    statusMsg.textContent = '❌ Failed to send message. Please try again or email me directly.';
+                    statusMsg.style.color = '#ef4444';
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.style.opacity = '1';
+                }
+            });
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Dark mode toggle with persistence
+        const html = document.documentElement;
+        if (localStorage.theme === 'dark' || (!localStorage.theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        } else {
+            html.classList.remove('dark');
+        }
+    </script>
+</body>
+</html>
